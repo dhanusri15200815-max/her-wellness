@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  
+  --color-wellness-pink-50: #fff1f2;
+  --color-wellness-pink-100: #ffe4e6;
+  --color-wellness-pink-200: #fecdd3;
+  --color-wellness-pink-500: #f43f5e;
+  --color-wellness-pink-600: #e11d48;
+  
+  --color-wellness-lavender-50: #faf5ff;
+  --color-wellness-lavender-100: #f3e8ff;
+  --color-wellness-lavender-200: #e9d5ff;
+  --color-wellness-lavender-500: #a855f7;
+  --color-wellness-lavender-600: #9333ea;
+  
+  --color-wellness-teal-50: #f0fdfa;
+  --color-wellness-teal-100: #ccfbf1;
+  --color-wellness-teal-200: #99f6e4;
+  --color-wellness-teal-500: #14b8a6;
+  --color-wellness-teal-600: #0d9488;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: linear-gradient(135deg, #fff5f6 0%, #faf5ff 50%, #f0fdfa 100%);
+  min-height: 100vh;
+  color: #374151; /* gray-700 */
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* Pulse breathing animation */
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(0.9);
+    background-color: rgba(254, 205, 211, 0.6); /* pink-200 */
+  }
+  45% {
+    transform: scale(1.15);
+    background-color: rgba(153, 246, 228, 0.6); /* teal-200 */
+  }
+  55% {
+    transform: scale(1.15);
+    background-color: rgba(153, 246, 228, 0.6); /* teal-200 */
+  }
+}
+
+.breathing-circle {
+  animation: breathe 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Hide scrollbars but keep functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
